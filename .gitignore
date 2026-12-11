@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project-specific models (large weights)
+*.pt
+*.bin
+*.safetensors
+model/bert_mindlens_checkpoints/
+.freebuff/
+model/bert_mindlens/
+backend/bert_mindlens/
+model/baseline_model.pkl
+model/tfidf_vectorizer.pkl
+backend/baseline_model.pkl
+backend/tfidf_vectorizer.pkl
+
+# Node / React
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# OS-specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
