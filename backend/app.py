@@ -131,7 +131,7 @@ def init_models():
 def startup_event():
     init_models()
 
-@app.get("/")
+@app.get("/api")
 def home():
     return {
         "name": "MindLens API",
@@ -226,3 +226,10 @@ def get_metrics():
         
     with open(metrics_path, "r") as f:
         return json.load(f)
+
+
+# Serve the built React app from the same URL (frontend/static/app).
+# The API routes above are matched first, so /api and /static keep working.
+FRONTEND_DIR = "backend/static/app"
+if os.path.isdir(FRONTEND_DIR):
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
