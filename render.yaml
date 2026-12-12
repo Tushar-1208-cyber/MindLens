@@ -10,13 +10,3 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
-
-  - type: static
-    name: mindlens-frontend
-    plan: free
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        value: https://mindlens-api-8cbr.onrender.com
