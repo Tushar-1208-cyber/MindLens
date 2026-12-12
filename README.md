@@ -103,31 +103,34 @@ Open `http://localhost:5173` in your browser.
 
 ## 🌐 Live Deploy (Free Tier)
 
-The app is deployed with two free services:
+The app runs on one free [Render](https://render.com) web service:
 
-| Part | Service | Notes |
-| --- | --- | --- |
-| Backend API | [Render](https://render.com) free web service | 512 MB RAM. Sleeps after 15 minutes with no traffic, and the first request then takes about 1 minute. |
-| Frontend | [Vercel](https://vercel.com) Hobby plan | Static build of the Vite app. |
+* `https://mindlens-api-8cbr.onrender.com/` opens the React app.
+* `https://mindlens-api-8cbr.onrender.com/docs` opens the API docs.
+* The free plan has 512 MB RAM and sleeps after 15 minutes with no traffic. The first request then takes about one minute.
+
+The FastAPI server sends both the API and the built React app (`backend/static/app`). This keeps the deploy on one URL and one free service.
 
 The deployed API uses the **baseline model** only. The mBERT weights are about 2 GB, so they are not in the repo. If a client asks for `model_type: "mbert"`, the API falls back to the baseline automatically.
 
 ### Files used by the deploy
 * `render.yaml`: Render blueprint (build and start commands).
 * `requirements-deploy.txt`: small dependency list without torch and transformers.
+* `backend/static/app/`: built React app, served at `/`.
 * `model/train_baseline_only.py`: trains and saves `backend/baseline_model.pkl` and `backend/tfidf_vectorizer.pkl`. Run it again if the dataset changes.
 
-### Backend on Render
+### Change the frontend
+1. Edit the files in `frontend/src`.
+2. Run `npm run build:api` in `frontend`. This writes the new build to `backend/static/app`.
+3. Commit and push. Render deploys the new version.
+
+For local work, `npm run dev` in `frontend` sends `/api` calls to `http://127.0.0.1:8000` with the Vite proxy.
+
+### Create the Render service
 1. Sign in to Render with GitHub and choose **New > Blueprint**.
 2. Select the `MindLens` repo. Render reads `render.yaml` and creates the `mindlens-api` service.
-3. Copy the service URL, for example `https://mindlens-api.onrender.com`.
-4. Check `https://mindlens-api.onrender.com/` and `https://mindlens-api.onrender.com/docs`.
-
-### Frontend on Vercel
-1. Sign in to Vercel with GitHub and choose **Add New > Project**.
-2. Import the `MindLens` repo and set **Root Directory** to `frontend`.
-3. Add the environment variable `VITE_API_BASE_URL` with the Render URL from above.
-4. Deploy. The local fallback is `http://localhost:8000` when the variable is not set.
+3. Copy the service URL, for example `https://mindlens-api-8cbr.onrender.com`.
+4. Check that URL. The React app opens at `/`, and the API docs open at `/docs`.
 
 ---
 
