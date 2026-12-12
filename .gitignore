@@ -27,8 +27,8 @@ model/bert_mindlens/
 backend/bert_mindlens/
 model/baseline_model.pkl
 model/tfidf_vectorizer.pkl
-backend/baseline_model.pkl
-backend/tfidf_vectorizer.pkl
+# backend/baseline_model.pkl and backend/tfidf_vectorizer.pkl are small,
+# so they are committed and used by the deployed API.
 
 # Node / React
 node_modules/
