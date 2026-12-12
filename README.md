@@ -101,5 +101,35 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
+## 🌐 Live Deploy (Free Tier)
+
+The app is deployed with two free services:
+
+| Part | Service | Notes |
+| --- | --- | --- |
+| Backend API | [Render](https://render.com) free web service | 512 MB RAM. Sleeps after 15 minutes with no traffic, and the first request then takes about 1 minute. |
+| Frontend | [Vercel](https://vercel.com) Hobby plan | Static build of the Vite app. |
+
+The deployed API uses the **baseline model** only. The mBERT weights are about 2 GB, so they are not in the repo. If a client asks for `model_type: "mbert"`, the API falls back to the baseline automatically.
+
+### Files used by the deploy
+* `render.yaml`: Render blueprint (build and start commands).
+* `requirements-deploy.txt`: small dependency list without torch and transformers.
+* `model/train_baseline_only.py`: trains and saves `backend/baseline_model.pkl` and `backend/tfidf_vectorizer.pkl`. Run it again if the dataset changes.
+
+### Backend on Render
+1. Sign in to Render with GitHub and choose **New > Blueprint**.
+2. Select the `MindLens` repo. Render reads `render.yaml` and creates the `mindlens-api` service.
+3. Copy the service URL, for example `https://mindlens-api.onrender.com`.
+4. Check `https://mindlens-api.onrender.com/` and `https://mindlens-api.onrender.com/docs`.
+
+### Frontend on Vercel
+1. Sign in to Vercel with GitHub and choose **Add New > Project**.
+2. Import the `MindLens` repo and set **Root Directory** to `frontend`.
+3. Add the environment variable `VITE_API_BASE_URL` with the Render URL from above.
+4. Deploy. The local fallback is `http://localhost:8000` when the variable is not set.
+
+---
+
 ## 🛡️ Crisis Helpline Warning
 This application is designed for research, screening, and educational purposes. It is **not** a diagnostic clinical tool. If you or someone you know is going through a mental health crisis, please reach out immediately to one of the helplines listed in the **Wellness Resources** tab.
