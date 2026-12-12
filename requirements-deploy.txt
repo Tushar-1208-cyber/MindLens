@@ -1,0 +1,8 @@
+# Minimal Python dependencies for the deployed API.
+# mBERT is not deployed: its weights are about 2 GB and torch needs more
+# memory than a free hosting instance has. The API uses the baseline model.
+fastapi>=0.95.0
+uvicorn>=0.20.0
+scikit-learn==1.7.2
+numpy>=1.26,<3
+pydantic>=1.10.0
